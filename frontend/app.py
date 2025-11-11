@@ -2872,26 +2872,45 @@ def create_app():
                                 max_tokens=gr.Slider(50, 2500, step=25, value=150, label="max_tokens", info=f'Maximum number of tokens to generate per output sequence')
                             )
 
+            with gr.TabItem("VIP", id=5):
 
-            with gr.TabItem("Audio", id=1):
-                with gr.Row(visible=False) as row_audio_out:
-                    audio_path = gr.Textbox(visible=False)
-                    audio_output = gr.Textbox(label="Transcription", show_label=False, lines=8)
-                with gr.Row(visible=True) as row_audio_prompt:
-                    audio_input = gr.Audio(label="Upload Audio", type="filepath")
+                
+                with gr.Row(visible=True) as row_vip_input:
+                    vip_image_input = gr.Image(value=None, label="Image", show_label=False, type="filepath")
+        
+                    vip_image_input_path = gr.Textbox(visible=False)
 
-                with gr.Row() as row_audio_transcribe:
-                    audio_transcribe_btn = gr.Button("AUDIO TO TEXT", variant="primary")
+                with gr.Row(visible=False) as row_vip_out:
+                    vip_output = gr.Image(value=None, label="Image", show_label=False)
+                    vip_output_text = gr.Textbox(value="",visible=False)
 
-                with gr.Row(visible=True) as row_audio_settings:
-                        with gr.Accordion(("Audio"), open=True, visible=False) as acc_audio:
-                            
-                            audio_model=gr.Dropdown(defaults_frontend['audio_models'], label="Model size", info="Select a Faster-Whisper model")
-                            
-                            audio_device=gr.Radio(["cpu", "cuda"], value="cpu", label="Select architecture", info="Your system supports CUDA!. Make sure all drivers installed. /checkcuda if cuda")
-                            audio_compute_type=gr.Radio(["int8"], value="int8", label="Compute type", info="Select a compute type")
-
-
+                with gr.Row(visible=False) as row_vip_settings:
+                    with gr.Accordion(("Einstellungen"), open=True, visible=True) as acc_vip_settings:
+                        
+                        with gr.Row(visible=True) as row_vip_selected:
+                            vip_settings_radio=gr.Radio(defaults_frontend['vip_models'], value="Öl", label="Stil", show_label=False)
+                            vip_settings_text = gr.Textbox(value="",visible=False)
+                        
+                        with gr.Row(visible=False) as row_vip_settings_oil:
+                            with gr.Accordion("Öl", open=True):
+                                vip_cv2_oil_pinsel = gr.Slider(1, 50, value=10, step=1, label="Pinsel", info=f"Stärke")
+                                vip_cv2_oil_radius = gr.Slider(1, 100, value=25, step=1, label="Pixel", info=f"Radius ähnlicher Pixel")
+                                
+                        with gr.Row(visible=False) as row_vip_settings_aquarell:
+                            with gr.Accordion("Aquarell", open=True):
+                                vip_cv2_aquarell_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel", info=f"Stärke")
+                                vip_cv2_aquarell_radius = gr.Slider(0.00, 1, value=0.45, step=0.01, label="Pixel", info=f"Radius ähnlicher Pixel")
+                                                        
+                        with gr.Row(visible=False) as row_vip_settings_bleistift:
+                            with gr.Accordion("Bleistift", open=True):
+                                vip_cv2_bleistift_buntstift=gr.Radio(["Bleistift", "Buntstift"], value="Bleistift", label="Farbe")
+                                vip_cv2_bleistift_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel", info=f"Stärke")
+                                vip_cv2_bleistift_radius = gr.Slider(0.00, 1, value=0.07, step=0.01, label="Pixel", info=f"Radius ähnlicher Pixel")
+                                vip_cv2_bleistift_schatten = gr.Slider(0.00, 1, value=0.05, step=0.01, label="Schatten")
+                                                        
+                        with gr.Row(visible=False) as row_vip_settings_point:
+                            with gr.Accordion("Pointillismus", open=True):
+                                vip_cv2_point_color = gr.Slider(1, 100, value=20, step=1, label="Farbradius")
                         
             with gr.TabItem("Image", id=2):
                 with gr.Row(visible=False) as row_image_out:
@@ -2999,47 +3018,28 @@ def create_app():
                     trellis_input
                 )
 
-            with gr.TabItem("VIP", id=5):
 
-                
-                with gr.Row(visible=True) as row_vip_input:
-                    vip_image_input = gr.Image(value=None, label="Image", show_label=False, type="filepath")
-        
-                    vip_image_input_path = gr.Textbox(visible=False)
 
-                with gr.Row(visible=False) as row_vip_out:
-                    vip_output = gr.Image(value=None, label="Image", show_label=False)
-                    vip_output_text = gr.Textbox(value="",visible=False)
+             
+            with gr.TabItem("Audio", id=1):
+                with gr.Row(visible=False) as row_audio_out:
+                    audio_path = gr.Textbox(visible=False)
+                    audio_output = gr.Textbox(label="Transcription", show_label=False, lines=8)
+                with gr.Row(visible=True) as row_audio_prompt:
+                    audio_input = gr.Audio(label="Upload Audio", type="filepath")
 
-                with gr.Row(visible=False) as row_vip_settings:
-                    with gr.Accordion(("Einstellungen"), open=True, visible=True) as acc_vip_settings:
-                        
-                        with gr.Row(visible=True) as row_vip_selected:
-                            vip_settings_radio=gr.Radio(defaults_frontend['vip_models'], value="Öl", label="Stil", show_label=False)
-                            vip_settings_text = gr.Textbox(value="",visible=False)
-                        
-                        with gr.Row(visible=False) as row_vip_settings_oil:
-                            with gr.Accordion("Öl", open=True):
-                                vip_cv2_oil_pinsel = gr.Slider(1, 50, value=10, step=1, label="Pinsel", info=f"Stärke")
-                                vip_cv2_oil_radius = gr.Slider(1, 100, value=25, step=1, label="Pixel", info=f"Radius ähnlicher Pixel")
-                                
-                        with gr.Row(visible=False) as row_vip_settings_aquarell:
-                            with gr.Accordion("Aquarell", open=True):
-                                vip_cv2_aquarell_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel", info=f"Stärke")
-                                vip_cv2_aquarell_radius = gr.Slider(0.00, 1, value=0.45, step=0.01, label="Pixel", info=f"Radius ähnlicher Pixel")
-                                                        
-                        with gr.Row(visible=False) as row_vip_settings_bleistift:
-                            with gr.Accordion("Bleistift", open=True):
-                                vip_cv2_bleistift_buntstift=gr.Radio(["Bleistift", "Buntstift"], value="Bleistift", label="Farbe")
-                                vip_cv2_bleistift_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel", info=f"Stärke")
-                                vip_cv2_bleistift_radius = gr.Slider(0.00, 1, value=0.07, step=0.01, label="Pixel", info=f"Radius ähnlicher Pixel")
-                                vip_cv2_bleistift_schatten = gr.Slider(0.00, 1, value=0.05, step=0.01, label="Schatten")
-                                                        
-                        with gr.Row(visible=False) as row_vip_settings_point:
-                            with gr.Accordion("Pointillismus", open=True):
-                                vip_cv2_point_color = gr.Slider(1, 100, value=20, step=1, label="Farbradius")
+                with gr.Row() as row_audio_transcribe:
+                    audio_transcribe_btn = gr.Button("AUDIO TO TEXT", variant="primary")
 
-                
+                with gr.Row(visible=True) as row_audio_settings:
+                        with gr.Accordion(("Audio"), open=True, visible=False) as acc_audio:
+                            
+                            audio_model=gr.Dropdown(defaults_frontend['audio_models'], label="Model size", info="Select a Faster-Whisper model")
+                            
+                            audio_device=gr.Radio(["cpu", "cuda"], value="cpu", label="Select architecture", info="Your system supports CUDA!. Make sure all drivers installed. /checkcuda if cuda")
+                            audio_compute_type=gr.Radio(["int8"], value="int8", label="Compute type", info="Select a compute type")
+
+   
         
             
             vip_image_input.change(

@@ -178,7 +178,7 @@ def cv2_oilpainting(input_img, pinsel, radius):
 
 
 #vip aquarell
-def cv2_aquarell(input_img, sigma_s=60, sigma_r=0.6):
+def cv2_aquarell(input_img, sigma_s=60, sigma_r=0.45):
     print(f'[/cv2_stylization] input_img: {input_img}')
     print(f'[/cv2_stylization] sigma_s   : {sigma_s}')
     print(f'[/cv2_stylization] sigma_r   : {sigma_r}')

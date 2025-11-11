@@ -3020,24 +3020,24 @@ def create_app():
                         
                         with gr.Row(visible=False) as row_vip_settings_oil:
                             with gr.Accordion("Öl", open=True):
-                                vip_cv2_oil_pinsel = gr.Slider(3, 15, value=10, step=1, label="Pinsel", info=f"Stärke")
-                                vip_cv2_oil_radius = gr.Slider(5, 50, value=25, step=1, label="Pixel", info=f"Radius ähnliche Pixel")
+                                vip_cv2_oil_pinsel = gr.Slider(1, 50, value=10, step=1, label="Pinsel", info=f"Stärke")
+                                vip_cv2_oil_radius = gr.Slider(1, 100, value=25, step=1, label="Pixel", info=f"Radius ähnlicher Pixel")
                                 
                         with gr.Row(visible=False) as row_vip_settings_aquarell:
                             with gr.Accordion("Aquarell", open=True):
-                                vip_cv2_aquarell_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel (Stärke)")
-                                vip_cv2_aquarell_radius = gr.Slider(0.00, 1, value=0.6, step=0.01, label="Pixel (Radius ähnliche Pixel)")
+                                vip_cv2_aquarell_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel", info=f"Stärke")
+                                vip_cv2_aquarell_radius = gr.Slider(0.00, 1, value=0.45, step=0.01, label="Pixel", info=f"Radius ähnlicher Pixel")
                                                         
                         with gr.Row(visible=False) as row_vip_settings_bleistift:
                             with gr.Accordion("Bleistift", open=True):
                                 vip_cv2_bleistift_buntstift=gr.Radio(["Bleistift", "Buntstift"], value="Bleistift", label="Farbe")
-                                vip_cv2_bleistift_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel")
-                                vip_cv2_bleistift_radius = gr.Slider(0.00, 1, value=0.07, step=0.01, label="Farbradius")
+                                vip_cv2_bleistift_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel", info=f"Stärke")
+                                vip_cv2_bleistift_radius = gr.Slider(0.00, 1, value=0.07, step=0.01, label="Pixel", info=f"Radius ähnlicher Pixel")
                                 vip_cv2_bleistift_schatten = gr.Slider(0.00, 1, value=0.05, step=0.01, label="Schatten")
                                                         
                         with gr.Row(visible=False) as row_vip_settings_point:
                             with gr.Accordion("Pointillismus", open=True):
-                                vip_cv2_point_color = gr.Slider(1, 500, value=100, step=1, label="Color")
+                                vip_cv2_point_color = gr.Slider(1, 100, value=20, step=1, label="Farbradius")
 
                 
         
@@ -3084,39 +3084,6 @@ def create_app():
                     [vip_settings_text,row_vip_settings_oil,row_vip_settings_aquarell,row_vip_settings_bleistift,row_vip_settings_point,vip_output,vip_output_text]
                 )
 
-                            
-            # vip_cv2_oil_pinsel.change(
-            #     vip_generate_oil,
-            #     [vip_image_input_path,vip_cv2_oil_pinsel,vip_cv2_oil_radius],
-            #     [vip_output,vip_output_text]
-            # )
-                                           
-            # vip_cv2_oil_radius.change(
-            #     vip_generate_oil,
-            #     [vip_image_input_path,vip_cv2_oil_pinsel,vip_cv2_oil_radius],
-            #     [vip_output,vip_output_text]
-            # )
-                    
-
-
-            # vip_cv2_aquarell_pinsel.change(
-            #     vip_generate_aquarell,
-            #     [vip_image_input_path,vip_cv2_aquarell_pinsel,vip_cv2_aquarell_radius],
-            #     [vip_output,vip_output_text]
-            # )
-    
-            # vip_cv2_aquarell_radius.change(
-            #     vip_generate_aquarell,
-            #     [vip_image_input_path,vip_cv2_aquarell_pinsel,vip_cv2_aquarell_radius],
-            #     [vip_output,vip_output_text]
-            # )
-
-    
-            # vip_cv2_aquarell_radius.change(
-            #     vip_generate_aquarell,
-            #     [vip_image_input_path,vip_cv2_aquarell_pinsel,vip_cv2_aquarell_radius],
-            #     [vip_output,vip_output_text]
-            # )
 
 
 
